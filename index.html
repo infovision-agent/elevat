@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>InfoVision Capability Platform</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A4FAB;--blue-dark:#0F3180;--blue-light:#EAF0FB;
+  --green:#1A9E4A;--green-dark:#0F7535;--green-light:#E6F6EC;
+  --pill-grad:linear-gradient(135deg,#1A9E4A,#1A4FAB);
+  --hero-grad:linear-gradient(135deg,#1A9E4A 0%,#7DD4A0 35%,#fff 55%,#6B9FD4 75%,#1A4FAB 100%);
+  --orange:#B84A2A;--orange-light:#FAEAE6;
+  --text:#0D1B2A;--text2:#374151;--text3:#6B7280;
+  --border:#E2E8F0;--white:#fff;--bg:#F7F9FC;
+  --green-lt:#E6F5EE;--amber:#B97D10;--amber-light:#FEF7E0;
+  --red:#C0392B;--red-light:#FDEEEC;
+  --nav-h:64px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;box-shadow:0 1px 12px rgba(26,79,171,0.08)}
+.nav-logo-box{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center;gap:0}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link{padding:7px 13px;font-size:12.5px;font-weight:600;color:var(--text3);border-radius:6px;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:0.2px;display:inline-block}
+.nav-link:hover,.nav-link.active{color:var(--blue);background:var(--blue-light)}
+
+/* PROGRESS + BACK TO TOP */
+.progress-bar{position:fixed;top:var(--nav-h);left:0;height:2.5px;background:var(--pill-grad);z-index:199;width:0;transition:width .1s}
+.back-top{position:fixed;bottom:2rem;right:2rem;width:42px;height:42px;background:var(--pill-grad);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:18px;box-shadow:0 4px 14px rgba(26,79,171,0.25);opacity:0;transition:opacity .3s;z-index:150;border:none;font-family:inherit}
+.back-top.show{opacity:1}
+
+/* SECTIONS */
+section{padding:3rem 0}
+.container{max-width:1080px;margin:0 auto;padding:0 2.5rem}
+.sec-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;background:var(--pill-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sec-title{font-size:28px;font-weight:800;color:var(--text);letter-spacing:-0.4px;margin-bottom:8px;line-height:1.2}
+.sec-sub{font-size:13.5px;color:var(--text3);max-width:560px;line-height:1.9;font-weight:400}
+.sec-header{margin-bottom:1.75rem}
+.divider{width:40px;height:3px;background:var(--pill-grad);border-radius:2px;margin-bottom:1rem}
+
+/* HOME */
+#home{background:var(--white);padding-top:0}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:calc(85vh - var(--nav-h));padding:2.5rem 0 1.5rem}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--orange-light);border:1px solid #E8C4BA;border-radius:20px;padding:5px 14px;font-size:10.5px;font-weight:700;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem}
+.hero-h1{font-size:36px;font-weight:900;line-height:1.15;letter-spacing:-0.8px;margin-bottom:.75rem;color:var(--text)}
+.hero-h1 em{font-style:normal;background:var(--pill-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:13.5px;color:var(--text3);line-height:1.9;margin-bottom:1.5rem;font-weight:400}
+.btn-primary{background:var(--pill-grad);color:#fff;border:none;border-radius:8px;padding:12px 26px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.btn-primary:hover{opacity:.85}
+.btn-outline{background:none;color:var(--blue);border:1.5px solid var(--blue);border-radius:8px;padding:11px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.btn-outline:hover{background:var(--blue-light)}
+.hero-right{display:flex;flex-direction:column;gap:10px}
+.hero-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:12px}
+.hero-card:hover{border-color:var(--blue);background:var(--blue-light);transform:translateX(4px)}
+.hero-card-icon{width:38px;height:38px;border-radius:10px;background:var(--pill-grad);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hero-card-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:1px}
+.hero-card-sub{font-size:11px;color:var(--text3)}
+.hero-card-arrow{margin-left:auto;color:var(--green);font-size:16px;font-weight:700;flex-shrink:0}
+.journey-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem}
+.jchip{background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:10px;font-weight:600;color:var(--text3);cursor:pointer;transition:all .2s;white-space:nowrap}
+.jchip:hover{border-color:var(--green);color:var(--green);background:var(--green-light)}
+
+/* STATS BAND */
+.stats-band{background:var(--hero-grad);padding:1.5rem 0}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;background:var(--pill-grad);border-radius:20px;padding:7px 0;margin-bottom:1rem;width:100%}
+.marquee-inner{display:inline-block;white-space:nowrap;animation:marqueeScroll 18s linear infinite;font-size:11.5px;font-weight:700;letter-spacing:1px;color:#fff;padding-left:100%}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* TERMINOLOGY */
+#terminology{background:var(--white)}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.85rem}
+.term-card{border:1px solid var(--border);border-radius:12px;padding:1.1rem;display:flex;gap:12px;transition:all .2s;background:var(--bg)}
+.term-card:hover{border-color:var(--blue);background:var(--white);box-shadow:0 4px 16px rgba(26,79,171,0.08)}
+.term-num{background:var(--pill-grad);color:#fff;font-size:10px;font-weight:800;min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.term-title{font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:3px}
+.term-body{font-size:12px;color:var(--text3);line-height:1.7}
+
+/* PILLARS */
+#pillars{background:var(--bg)}
+.pillar-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem}
+.ptab{padding:7px 13px;border-radius:8px;font-size:11px;font-weight:600;color:var(--text3);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;background:var(--white);text-align:center;line-height:1.4}
+.ptab:hover{border-color:var(--blue);color:var(--blue)}
+.ptab.active{background:var(--pill-grad);color:#fff;border-color:transparent}
+.ptab.done{background:var(--blue-light);color:var(--blue);border-color:var(--blue)}
+.pillar-card{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,0.05)}
+.pc-head{background:var(--hero-grad);padding:1.75rem 2rem;display:flex;align-items:center;gap:1.5rem}
+.pc-bignum{font-size:52px;font-weight:900;color:rgba(255,255,255,0.12);line-height:1;min-width:65px;letter-spacing:-2px}
+.pc-eyebrow{font-size:10px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.pc-title{font-size:20px;font-weight:800;color:#fff;display:flex;align-items:center;gap:10px}
+.pc-check{background:var(--green);color:#fff;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.pc-row{display:flex;border-bottom:1px solid var(--border)}
+.pc-row:last-of-type{border-bottom:none}
+.pc-label{width:160px;min-width:140px;padding:1.1rem 1.25rem;background:#FAFBFD;border-right:1px solid var(--border);display:flex;align-items:flex-start}
+.pc-label span{font-size:10px;font-weight:700;color:var(--blue-dark);letter-spacing:1.2px;text-transform:uppercase;padding-top:2px}
+.pc-content{flex:1;padding:1.1rem 1.75rem;font-size:13px;color:var(--text2);line-height:1.85}
+.pc-content em{color:var(--text);font-style:italic}
+.pc-content ul{list-style:none;padding:0}
+.pc-content li{padding:3px 0 3px 16px;position:relative}
+.pc-content li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--pill-grad)}
+.pc-outcome{background:linear-gradient(135deg,var(--green-dark),var(--blue-dark));padding:1rem 2rem;display:flex;align-items:center;gap:10px}
+.pc-outcome-tick{color:#7DFFC0;font-weight:800;font-size:15px}
+.pc-outcome-text{font-size:13px;font-weight:600;color:#fff}
+.pillar-nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem}
+.pnav{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:9px 18px;font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;font-family:inherit;transition:all .2s}
+.pnav:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:var(--blue-light)}
+.pnav.next{background:var(--pill-grad);color:#fff;border:none}
+.pnav.next:hover{opacity:.88}
+.pnav:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+
+/* LEVELS */
+#levels{background:var(--white)}
+  .level-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:1.5rem}
+.lcard{border-radius:14px;overflow:hidden;border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(26,79,171,0.1)}
+.lcard-head{padding:1.25rem;display:flex;align-items:center;justify-content:space-between}
+.lcard.l1 .lcard-head{background:linear-gradient(135deg,#1A9E4A,#4AB87A)}
+.lcard.l2 .lcard-head{background:linear-gradient(135deg,#1A9E4A,#1A4FAB)}
+.lcard.l3 .lcard-head{background:linear-gradient(135deg,#1A4FAB,#0F3180)}
+.lcard-title{font-size:14px;font-weight:800;color:#fff;letter-spacing:-0.2px}
+.lcard-sub{font-size:10.5px;color:rgba(255,255,255,0.75);margin-top:3px}
+
+.lcard-body{background:var(--white);padding:1.1rem}
+.lcard-body ul{list-style:none;padding:0}
+.lcard-body li{font-size:12px;color:var(--text2);padding:4px 0 4px 14px;position:relative;line-height:1.6}
+.lcard-body li::before{content:'';position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%}
+.lcard.l1 .lcard-body li::before{background:var(--green)}
+.lcard.l2 .lcard-body li::before{background:var(--blue)}
+.lcard.l3 .lcard-body li::before{background:var(--blue-dark)}
+.score-pill{display:inline-flex;align-items:center;gap:5px;background:var(--blue-light);border:1px solid var(--blue);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;color:var(--blue-dark);margin-top:8px}
+.thresh-table{width:100%;border-collapse:collapse;margin-bottom:1.25rem;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.thresh-table th{background:var(--pill-grad);color:#fff;font-size:12px;font-weight:700;padding:12px 16px;text-align:left;letter-spacing:.5px}
+.thresh-table td{padding:11px 16px;font-size:12.5px;border-bottom:1px solid var(--border);color:var(--text2)}
+.thresh-table tr:last-child td{border-bottom:none}
+.thresh-table tr:hover td{background:var(--blue-light)}
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-bottom:1.25rem}
+.val-card{border-radius:12px;padding:1.25rem;text-align:center;border:1.5px solid}
+.val-card.rework{background:var(--red-light);border-color:#E08080}
+.val-card.extend{background:var(--amber-light);border-color:#D4A843}
+.val-card.pass{background:var(--green-lt);border-color:#6CB48D}
+.val-icon{font-size:26px;margin-bottom:6px}
+.val-card h4{font-size:13px;font-weight:700;margin-bottom:5px}
+.val-card.rework h4{color:var(--red)}
+.val-card.extend h4{color:var(--amber)}
+.val-card.pass h4{color:var(--green)}
+.val-card p{font-size:12px;color:var(--text2);line-height:1.6}
+.info-note{background:var(--amber-light);border:1px solid #D4A843;border-radius:10px;padding:.9rem 1.1rem;display:flex;gap:8px;font-size:12.5px;color:var(--amber);line-height:1.6;margin-bottom:1.25rem}
+
+/* ROLES */
+#roles{background:var(--bg)}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.role-card{background:var(--white);border-radius:14px;border:1px solid var(--border);padding:1.5rem;transition:all .2s}
+.role-card:hover{border-color:var(--blue);box-shadow:0 4px 20px rgba(26,79,171,0.09);transform:translateY(-2px)}
+.role-icon-wrap{width:42px;height:42px;border-radius:11px;background:var(--pill-grad);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:.85rem}
+.role-title{font-size:14px;font-weight:700;color:var(--blue-dark);margin-bottom:8px}
+.role-list{list-style:none;padding:0}
+.role-list li{font-size:12px;color:var(--text2);padding:3px 0 3px 14px;position:relative;line-height:1.6}
+.role-list li::before{content:'›';position:absolute;left:0;color:var(--green);font-weight:700;font-size:13px}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#0A2F1A,#0F3180);padding:2rem 0 1.25rem}
+.footer-inner{max-width:1080px;margin:0 auto;padding:0 2.5rem}
+.footer-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:1.25rem;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem}
+.footer-logo-box{background:rgba(255,255,255,0.95);border-radius:8px;padding:7px 14px;display:inline-flex;align-items:center}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-link{font-size:12px;color:rgba(255,255,255,0.55);cursor:pointer;transition:color .2s;font-weight:500;text-decoration:none}
+.footer-link:hover{color:#fff}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.35)}
+
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;min-height:auto;padding:2rem 0}
+  .hero-right{display:none}
+  .hero-h1{font-size:26px}
+  .level-grid,.val-grid{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  .container{padding:0 1rem}
+  .nav-links{gap:0}
+  .nav-link{padding:6px 8px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<nav>
+  <div class="nav-logo-box">
+    <span style="font-size:14px;font-weight:800;color:#111">Info</span>
+    <svg width="16" height="14" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" style="margin:0 1px;position:relative;top:2px;shape-rendering:crispEdges">
+      <polygon points="0,0 38,0 50,58 62,0 100,0 50,90" fill="#1a1a1a"/>
+      <polygon points="12,0 40,0 50,36 60,0 88,0 50,72" fill="#B84A2A"/>
+    </svg>
+    <span style="font-size:14px;font-weight:800;color:#111">ision</span>
+    <span style="font-size:12px;font-weight:500;color:#888;margin-left:6px;padding-left:6px;border-left:1.5px solid #ddd">Capability Platform</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#home">Home</a>
+    <a class="nav-link" href="#terminology">Terminology</a>
+    <a class="nav-link" href="#pillars">8-Pillar Journey</a>
+    <a class="nav-link" href="#levels">Role Levels</a>
+    <a class="nav-link" href="#roles">User Roles</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="marquee-wrap">
+          <div class="marquee-inner">Welcome to Info<span style="color:#B84A2A;font-weight:900;font-size:13px">V</span>ision Capability Program</div>
+        </div>
+        <h1 class="hero-h1">Transform Roles Into<br><em>Ready Talent</em></h1>
+        <p class="hero-sub">A performance-linked capability engine — automated, measurable, and scalable. The InfoVision Capability Platform guides every employee from enrolment through to career progression.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1.25rem">
+          <button class="btn-primary" onclick="document.getElementById('pillars').scrollIntoView({behavior:'smooth'})">Explore the Journey</button>
+          <button class="btn-outline" onclick="document.getElementById('terminology').scrollIntoView({behavior:'smooth'})">View Terminology</button>
+        </div>
+        <div class="journey-chips" id="journeyChips"></div>
+      </div>
+      <div class="hero-right" id="heroCards"></div>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center">
+        <div style="border-right:1px solid rgba(255,255,255,0.2);padding:0 1rem"><div style="font-size:30px;font-weight:900;color:#fff">8</div><div style="font-size:10.5px;color:rgba(255,255,255,0.7);font-weight:500;margin-top:2px">Capability Pillars</div></div>
+        <div style="border-right:1px solid rgba(255,255,255,0.2);padding:0 1rem"><div style="font-size:30px;font-weight:900;color:#fff">3</div><div style="font-size:10.5px;color:rgba(255,255,255,0.7);font-weight:500;margin-top:2px">Role Levels</div></div>
+        <div style="border-right:1px solid rgba(255,255,255,0.2);padding:0 1rem"><div style="font-size:30px;font-weight:900;color:#fff">13</div><div style="font-size:10.5px;color:rgba(255,255,255,0.7);font-weight:500;margin-top:2px">Core Terms</div></div>
+        <div style="padding:0 1rem"><div style="font-size:30px;font-weight:900;color:#fff">5</div><div style="font-size:10.5px;color:rgba(255,255,255,0.7);font-weight:500;margin-top:2px">User Roles</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:2rem;padding-bottom:2rem">
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1.5rem 2rem;display:flex;align-items:center;gap:1.25rem">
+      <div style="width:46px;height:46px;background:var(--pill-grad);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">💡</div>
+      <div>
+        <div style="font-size:10px;font-weight:700;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">Key Design Principle</div>
+        <div style="font-size:14px;font-weight:600;color:var(--text);font-style:italic;line-height:1.7">Capability is not what you know - it is what you can apply, demonstrate, and sustain in real business scenarios.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMINOLOGY -->
+<section id="terminology">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Reference Guide</div>
+      <div class="divider"></div>
+      <div class="sec-title">Core Capability Terminology</div>
+      <div class="sec-sub">Standard definitions used consistently across the InfoVision Capability Building Program.</div>
+    </div>
+    <div class="term-grid">
+      <div class="term-card"><div class="term-num">01</div><div><div class="term-title">Role</div><div class="term-body">A defined job function with clear responsibilities, required skills, and expected outcomes aligned to business needs.</div></div></div>
+      <div class="term-card"><div class="term-num">02</div><div><div class="term-title">Level</div><div class="term-body">Structured stages of capability maturity - from foundational guided execution, to independent problem-solving, to strategic leadership and advisory.</div></div></div>
+      <div class="term-card"><div class="term-num">03</div><div><div class="term-title">Capability</div><div class="term-body">The ability to apply knowledge, skills, and experience effectively in real work scenarios - not just theoretical understanding.</div></div></div>
+      <div class="term-card"><div class="term-num">04</div><div><div class="term-title">Talent Architecture</div><div class="term-body">A complete blueprint of a role including skill taxonomy (technical, domain, behavioural), benchmarks, assessments, and career progression.</div></div></div>
+      <div class="term-card"><div class="term-num">05</div><div><div class="term-title">Capability Journey</div><div class="term-body">A structured, end-to-end process enabling employees to build, apply, validate, and progress in a role through the 8-pillar framework.</div></div></div>
+      <div class="term-card"><div class="term-num">06</div><div><div class="term-title">Benchmarking</div><div class="term-body">A data-driven process comparing an individual's performance against predefined role-level standards to determine level and progression readiness.</div></div></div>
+      <div class="term-card"><div class="term-num">07</div><div><div class="term-title">Readiness</div><div class="term-body">An indicator of how prepared an individual is to perform at a given level - based on assessed performance, learning outcomes, and validated evidence.</div></div></div>
+      <div class="term-card"><div class="term-num">08</div><div><div class="term-title">Individual Development Plan (IDP)</div><div class="term-body">A structured plan outlining skill gaps, learning goals, and development actions aligned to role expectations and career milestones.</div></div></div>
+      <div class="term-card"><div class="term-num">09</div><div><div class="term-title">PMS Alignment</div><div class="term-body">Integration of capability development into performance goals to ensure learning is tracked and linked to measurable business outcomes.</div></div></div>
+      <div class="term-card"><div class="term-num">10</div><div><div class="term-title">On-the-Job Learning (OJT)</div><div class="term-body">Capability development through real project work, assignments, and exposure - supported by structured feedback and mentor guidance.</div></div></div>
+      <div class="term-card"><div class="term-num">11</div><div><div class="term-title">Validation</div><div class="term-body">An evidence-based process to confirm an individual can perform at the required role level through case studies, demos, and expert review.</div></div></div>
+      <div class="term-card"><div class="term-num">12</div><div><div class="term-title">Certification</div><div class="term-body">Formal recognition of capability through internal role certification or external industry certifications, confirmed by structured evaluation.</div></div></div>
+      <div class="term-card"><div class="term-num">13</div><div><div class="term-title">Career Progression</div><div class="term-body">Movement to higher levels or roles based on validated capability, readiness indicators, and business alignment - with leadership approval.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">The Journey</div>
+      <div class="divider"></div>
+      <div class="sec-title">8-Pillar Capability Journey</div>
+      <div class="sec-sub">Every employee follows a consistent, structured journey. Click any pillar to explore what it means, what happens, and why it matters.</div>
+    </div>
+    <div class="pillar-tabs" id="pillarTabs"></div>
+    <div id="pillarCard"></div>
+    <div class="pillar-nav-row">
+      <button class="pnav prev" id="prevBtn" onclick="movePillar(-1)">← Previous</button>
+      <span id="pillarCounter" style="font-size:12px;color:var(--text3);font-weight:600"></span>
+      <button class="pnav next" id="nextBtn" onclick="movePillar(1)">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEVELS -->
+<section id="levels">
+  <div class="container">
+          <div class="sec-header">
+      <div class="sec-eyebrow">Maturity Model</div>
+      <div class="divider"></div>
+      <div class="sec-title">Role Levels at a Glance</div>
+      <div class="sec-sub">All roles follow a consistent three-level maturity model. Levels define expectations, not just experience - capability must be demonstrated, not assumed.</div>
+    </div>
+
+    <!-- ELIGIBILITY GATE -->
+    <div style="background:#1A4FAB;border-radius:14px;padding:1.75rem 2rem;margin-bottom:1.5rem">
+      <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Capability Entry Gate</div>
+      <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:.75rem">Eligibility is Mandatory for All Role Transitions</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.85">The capability entry gate applies to all employees aspiring to move into a new role — whether transitioning from a current role (e.g. Tech Lead or Business Analyst moving into Solution Architect) or progressing within a track. A role skill sheet will be used to assess eligibility before any further steps are taken.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem">
+      <div style="background:var(--green-lt);border:1.5px solid #6CB48D;border-radius:12px;padding:1.25rem">
+        <div style="font-size:11px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">✅ Meets Eligibility Criteria</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">Employee proceeds to the role assessment and is considered for the relevant capability track or as an aspirant for the target role.</div>
+      </div>
+      <div style="background:var(--red-light);border:1.5px solid #E08080;border-radius:12px;padding:1.25rem">
+        <div style="font-size:11px;font-weight:700;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">❌ Does Not Meet Eligibility Criteria</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">Employee cannot be considered for the target role track — including as an aspirant. Role expectations should be realigned to an appropriate level within their current track.</div>
+      </div>
+    </div>
+
+    <!-- ASSESSMENT OUTCOME -->
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem">
+      <div style="background:linear-gradient(135deg,#0A3D1F,#1A4FAB);padding:1rem 1.75rem">
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:2px;text-transform:uppercase">Post-Eligibility Assessment</div>
+        <div style="font-size:16px;font-weight:800;color:#fff;margin-top:4px">Learning Path Assignment</div>
+      </div>
+      <div style="padding:1.25rem 1.75rem">
+        <div style="font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:1.25rem">Once eligibility is confirmed, all identified employees undergo a role-specific capability assessment. Learning paths are assigned based on assessment scores:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div style="background:#fff;border:1.5px solid #D4A843;border-radius:10px;padding:1.1rem;display:flex;align-items:flex-start;gap:12px">
+            <div style="background:var(--amber-light);border-radius:8px;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--amber);flex-shrink:0">&#60;60%</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:4px">Below 60%</div>
+              <div style="font-size:12.5px;color:var(--text2);line-height:1.6">Assigned to the <strong>current role learning path</strong> to build foundational capability before progressing further.</div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1.5px solid #6CB48D;border-radius:10px;padding:1.1rem;display:flex;align-items:flex-start;gap:12px">
+            <div style="background:var(--green-lt);border-radius:8px;min-width:52px;height:44px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--green);flex-shrink:0">60%+</div>
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:4px">60% and Above</div>
+              <div style="font-size:12.5px;color:var(--text2);line-height:1.6">Assigned to the <strong>next role level learning path</strong>, indicating readiness to progress toward the target role.</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;background:var(--blue-light);border-radius:8px;padding:.85rem 1rem;font-size:12px;color:var(--blue-dark);line-height:1.6"><strong>Note:</strong> These thresholds are consistent across all role tracks. The specific skills assessed and the depth of evaluation will vary based on the role and its capability requirements.</div>
+      </div>
+    </div>
+
+    <div class="level-grid">
+      <div class="lcard l1"><div class="lcard-head"><div><div class="lcard-title">L1 - Guided Execution</div><div class="lcard-sub">Beginner - Foundational</div></div><div class="lcard-badge">L1</div></div><div class="lcard-body"><ul><li>Understands role fundamentals and follows defined processes</li><li>Executes tasks with supervision and structured guidance</li><li>Builds domain knowledge and develops core technical skills</li></ul>          <div class="score-pill">🎯 Score: Below 60% - Current Role Path</div></div></div>
+      <div class="lcard l2"><div class="lcard-head"><div><div class="lcard-title">L2 - Problem Solver</div><div class="lcard-sub">Intermediate - Independent</div></div><div class="lcard-badge">L2</div></div><div class="lcard-body"><ul><li>Works independently with minimal guidance</li><li>Resolves problems, adapts to complexity, and owns outcomes</li><li>Applies both technical and domain skills in live scenarios</li></ul><div class="score-pill">🎯 Score: 51% - 79%</div></div></div>
+      <div class="lcard l3"><div class="lcard-head"><div><div class="lcard-title">L3 - Leader &amp; Advisor</div><div class="lcard-sub">Advanced - Strategic</div></div><div class="lcard-badge">L3</div></div><div class="lcard-body"><ul><li>Drives strategy, leads teams, and influences decisions</li><li>Handles complex, ambiguous, and high-stakes scenarios</li><li>Mentors others and contributes to practice-level thinking</li></ul><div class="score-pill">🎯 Score: 80% and above</div></div></div>
+    </div>
+
+    <div class="info-note"><span style="flex-shrink:0">ℹ️</span><div><strong>Please note:</strong> The 60% threshold is consistent across all role tracks. However, the specific competencies assessed and the depth of evaluation will vary based on the role and its capability requirements. Eligibility via the role skill sheet is a prerequisite before any assessment takes place.</div></div>
+    <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:.85rem">Validation Decision Outcomes</div>
+    <div class="val-grid">
+      <div class="val-card rework"><div class="val-icon">🔄</div><h4>Rework</h4><p>Significant gaps identified. A revised capability plan is created and the journey restarts.</p></div>
+      <div class="val-card extend"><div class="val-icon">⏳</div><h4>Extend</h4><p>Needs more time. Additional learning or evidence required before re-evaluation.</p></div>
+      <div class="val-card pass"><div class="val-icon">✅</div><h4>Pass</h4><p>Demonstrated capability at required level. Career progression is activated.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section id="roles">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Platform Governance</div>
+      <div class="divider"></div>
+      <div class="sec-title">User Roles &amp; Accountabilities</div>
+      <div class="sec-sub">Every user has a defined role with specific access and accountabilities - ensuring clarity, governance, and the right separation of responsibility.</div>
+    </div>
+    <div class="role-grid">
+      <div class="role-card"><div class="role-icon-wrap">👤</div><div class="role-title">Employee</div><ul class="role-list"><li>Select role and target level</li><li>Complete assessments and follow the learning journey</li><li>Upload evidence for OJT and track personal progress</li><li>View readiness indicators and career progression path</li></ul></div>
+      <div class="role-card"><div class="role-icon-wrap">🔬</div><div class="role-title">Practice SME</div><ul class="role-list"><li>Edit eligibility criteria, skill expectations, and benchmarks</li><li>Validate on-the-job learning and assessment outcomes</li><li>Review and approve AI-generated role architectures</li><li>Provide expert input for panel reviews and certifications</li></ul></div>
+      <div class="role-card"><div class="role-icon-wrap">⚙️</div><div class="role-title">L&amp;D Admin</div><ul class="role-list"><li>Configure role architectures, workflows, and governance rules</li><li>Manage learning assets, assessments, and reporting</li><li>Add new roles dynamically - no code changes required</li><li>Oversee platform-wide settings and quality control</li></ul></div>
+      <div class="role-card"><div class="role-icon-wrap">📈</div><div class="role-title">HRBP</div><ul class="role-list"><li>Manage career progression, role movements, and level changes</li><li>Oversee promotion readiness and PMS alignment</li><li>Maintain visibility of the talent pipeline for leadership</li><li>Ensure capability journeys align to business priorities</li></ul></div>
+      <div class="role-card"><div class="role-icon-wrap">🧭</div><div class="role-title">Manager</div><ul class="role-list"><li>Nominate and approve employees for the capability journey</li><li>Set and review performance goals linked to capability milestones</li><li>Provide continuous feedback during OJT and application phases</li><li>Validate readiness before progression decisions are made</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="footer-logo-box">
+          <span style="font-size:14px;font-weight:800;color:#111">Info</span>
+          <svg width="14" height="12" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" style="margin:0 1px;position:relative;top:1px;shape-rendering:crispEdges">
+            <polygon points="0,0 38,0 50,58 62,0 100,0 50,90" fill="#1a1a1a"/>
+            <polygon points="12,0 40,0 50,36 60,0 88,0 50,72" fill="#B84A2A"/>
+          </svg>
+          <span style="font-size:14px;font-weight:800;color:#111">ision</span>
+        </div>
+        <div style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.7)">Capability Platform</div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="#home">Home</a>
+        <a class="footer-link" href="#terminology">Terminology</a>
+        <a class="footer-link" href="#pillars">8-Pillar Journey</a>
+        <a class="footer-link" href="#levels">Role Levels</a>
+        <a class="footer-link" href="#roles">User Roles</a>
+      </div>
+    </div>
+    <div class="footer-copy">© Copyright 2024 InfoVision &nbsp;|&nbsp; www.infovision.com &nbsp;|&nbsp; For Internal Use Only</div>
+  </div>
+</footer>
+
+<script>
+var pillars=[
+  {num:'01',title:'Enrolment',tagline:'Right talent enters the journey',what:'The structured process of onboarding the right employees into the capability journey - aligned to business priorities and career aspirations.',happens:['Role and target level selected by the employee','Self-nominations or manager nominations submitted','Eligibility criteria defined and communicated upfront','Leadership validation of participants confirmed','Cohort assignment and enrolment status tracked automatically'],why:'Ensures the right talent enters the right journey with clear intent, leadership alignment, and business relevance.',outcome:'A leadership-approved cohort aligned to capability goals - ready to begin.'},
+  {num:'02',title:'Eligibility Validation',tagline:'Minimum readiness criteria met',what:'A structured, automated validation to ensure every participant meets the minimum readiness criteria for their selected role and target level.',happens:['Experience, current role, and skills evaluated against role requirements','Certifications and performance history reviewed where applicable','Automated eligibility checks run - exceptions flagged for SME review','Clear communication of eligibility outcomes to participants'],why:'Maintains fairness, quality, and relevance of participation - ensuring the journey is meaningful for every cohort member.',outcome:'Eligible, role-aligned participants ready to begin the capability journey.'},
+  {num:'03',title:'Baseline Assessment',tagline:'Current capability measured',what:"A comprehensive, role-aligned evaluation of each individual's current capability - designed using real-world scenarios, not theoretical recall.",happens:['Scenario-based questions (60-70%) test real decision-making and application','Technical MCQs (20-30%) assess domain and technical knowledge','Covers technical skills, domain knowledge, and behavioural competencies','May include interviews and design exercises for senior roles','AI generates role-specific question banks - editable by SMEs'],why:'Provides a data-driven, objective understanding of current capability and gaps - creating a personalised starting point for every participant.',outcome:'A skill baseline and individualised gap profile for every enrolled employee.'},
+  {num:'04',title:'Benchmarking & Level Mapping',tagline:'Level mapped to performance data',what:"Mapping each individual's assessment results to defined role levels - establishing a clear starting point and transparent progression path.",happens:['Assessment scores mapped to predefined level thresholds','Readiness determined through assessment, interviews, and practical evaluation','Skill gap profiles generated for targeted development'],why:'Creates objective, fair, and transparent capability decisions - so every employee knows exactly where they stand and what to work toward.',outcome:'Clear level assignment, readiness visibility, and a targeted capability development path.'},
+  {num:'05',title:'PMS Alignment',tagline:'Learning becomes performance',what:'Embedding capability development into formal performance management - so that learning is not optional, but a core part of how performance is defined and measured.',happens:["Capability goals added directly to the employee's PMS record",'Progress tracked through quarterly and annual review cycles','Managers actively coach, monitor, and document development milestones','Capability journey outcomes visible in performance reviews'],why:'Learning becomes a performance commitment - not an extracurricular activity. This creates shared accountability between employee, manager, and the organisation.',outcome:'Capability development tracked, reinforced, and visible through PMS cycles.'},
+  {num:'06',title:'On-the-Job Learning & Application',tagline:'Skills applied on real work',what:'Converting learning into real, measurable capability by applying skills in live project environments - with structured tracking, feedback, and evidence.',happens:['Stretch assignments, role shadowing, and live project application','Continuous feedback from managers and mentors','Task completion, deliverables, and feedback logs tracked digitally','Evidence uploads maintained in a structured repository','SME sign-off required before pillar completion'],why:'Transforms learning from theory into demonstrated, business-relevant capability. This is where knowledge becomes competence.',outcome:'Demonstrated application of skills in real delivery scenarios - evidence-backed.'},
+  {num:'07',title:'Certification',tagline:'Capability formally recognised',what:'Formal validation of capability through structured evaluation - providing credible, recognised evidence of role readiness.',happens:['Internal role certification through capstone projects and SME review','External industry certifications where applicable','Panel-based validation for advanced roles','Certification status recorded and updated in the platform'],why:'Provides credible recognition of capability - for the individual, their team, and the organisation. Certification builds confidence and career clarity.',outcome:'Certified capability and validated role readiness - formally recognised.'},
+  {num:'08',title:'Validation & Career Progression',tagline:'Readiness confirmed, career grows',what:'An evidence-based final evaluation confirming the individual can perform at the required role level - through case studies, demos, live simulations, and expert panel review.',happens:['Case studies, demos, and live simulations','Manager and mentor feedback reviewed','Expert panel assessment','Career progression activated on successful validation','PMS and talent systems updated to reflect new level'],why:'Human-led final approval ensures quality - AI recommends, leaders decide. Effort converts to real, recognised growth.',outcome:'Verified role readiness and career progression activated - effort converts to real growth.'}
+];
+
+var shortLabels=['Enrolment','Eligibility','Baseline Assessment','Benchmarking','PMS Alignment','OJT & Application','Certification','Validation & Progression'];
+var activePillar=0;
+
+// Hero cards
+var heroData=[
+  {icon:'🗺️',title:'8-Pillar Journey',sub:'Explore the full capability journey',id:'pillars'},
+  {icon:'📖',title:'Core Terminology',sub:'13 key definitions explained',id:'terminology'},
+  {icon:'📊',title:'Role Levels',sub:'L1, L2, L3 maturity model',id:'levels'},
+  {icon:'🧑‍💼',title:'User Roles',sub:'Accountabilities for every role',id:'roles'}
+];
+var hc=document.getElementById('heroCards');
+heroData.forEach(function(d){
+  hc.innerHTML+='<div class="hero-card" onclick="document.getElementById(\''+d.id+'\').scrollIntoView({behavior:\'smooth\'})">'+
+    '<div class="hero-card-icon">'+d.icon+'</div>'+
+    '<div><div class="hero-card-title">'+d.title+'</div><div class="hero-card-sub">'+d.sub+'</div></div>'+
+    '<div class="hero-card-arrow">›</div></div>';
+});
+
+// Journey chips
+var jc=document.getElementById('journeyChips');
+shortLabels.forEach(function(l,i){
+  jc.innerHTML+='<div class="jchip" onclick="document.getElementById(\'pillars\').scrollIntoView({behavior:\'smooth\'});setActivePillar('+i+')">0'+(i+1)+' '+l+'</div>';
+});
+
+// Build pillar tabs
+function buildTabs(){
+  var t=document.getElementById('pillarTabs');
+  t.innerHTML='';
+  pillars.forEach(function(p,i){
+    var d=document.createElement('div');
+    d.className='ptab'+(i===activePillar?' active':i<activePillar?' done':'');
+    d.textContent='0'+(i+1)+' '+shortLabels[i];
+    d.onclick=(function(idx){return function(){setActivePillar(idx);}})(i);
+    t.appendChild(d);
+  });
+}
+
+function setActivePillar(i){
+  activePillar=i;
+  buildTabs();
+  var p=pillars[i];
+  var li=p.happens.map(function(h){return '<li>'+h+'</li>';}).join('');
+  document.getElementById('pillarCard').innerHTML=
+    '<div class="pillar-card">'+
+      '<div class="pc-head">'+
+        '<div class="pc-bignum">0'+(i+1)+'</div>'+
+        '<div><div class="pc-eyebrow">Pillar 0'+(i+1)+'</div>'+
+        '<div class="pc-title"><div class="pc-check">✓</div>'+p.title+'</div></div>'+
+      '</div>'+
+      '<div class="pc-row"><div class="pc-label"><span>What it means</span></div><div class="pc-content"><em>'+p.what+'</em></div></div>'+
+      '<div class="pc-row"><div class="pc-label"><span>What happens</span></div><div class="pc-content"><ul>'+li+'</ul></div></div>'+
+      '<div class="pc-row"><div class="pc-label"><span>Why it matters</span></div><div class="pc-content">'+p.why+'</div></div>'+
+      '<div class="pc-outcome"><span class="pc-outcome-tick">✓</span><span class="pc-outcome-text">'+p.outcome+'</span></div>'+
+    '</div>';
+  document.getElementById('pillarCounter').textContent='Pillar '+(i+1)+' of 8';
+  document.getElementById('prevBtn').disabled=i===0;
+  document.getElementById('nextBtn').disabled=i===7;
+  document.getElementById('prevBtn').textContent=i>0?'← Pillar 0'+i+': '+shortLabels[i-1]:'← Previous';
+  document.getElementById('nextBtn').textContent=i<7?'Pillar 0'+(i+2)+': '+shortLabels[i+1]+' →':'Complete';
+}
+
+function movePillar(dir){
+  var n=activePillar+dir;
+  if(n>=0&&n<8){
+    setActivePillar(n);
+    document.getElementById('pillars').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
+// Scroll events
+var sections=['home','terminology','pillars','levels','roles'];
+window.addEventListener('scroll',function(){
+  var sy=window.scrollY;
+  var total=document.body.scrollHeight-window.innerHeight;
+  if(total>0)document.getElementById('progressBar').style.width=(sy/total*100)+'%';
+  document.getElementById('backTop').className='back-top'+(sy>400?' show':'');
+  sections.forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    if(sy>=el.offsetTop-80&&sy<el.offsetTop+el.offsetHeight-80){
+      document.querySelectorAll('.nav-link').forEach(function(l){
+        l.classList.toggle('active',l.getAttribute('href')==='#'+id);
+      });
+    }
+  });
+});
+
+buildTabs();
+setActivePillar(0);
+</script>
+</body>
+</html>
